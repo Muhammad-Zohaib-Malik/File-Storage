@@ -1,14 +1,15 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import DirectoryView from "./DirectoryView";
-import Register from "./Register";
+import DirectoryView from "@/features/directory/pages/DirectoryView";
+import Register from "@/features/auth/pages/Register";
 import "./App.css";
-import Login from "./Login";
-import UsersPage from "./UsersPage";
-import UserProfile from "./UserProfile";
-import SessionManagement from "./SessionManagement";
-import Plans from "./Plans";
-import Home from "./Home";
-import AppLayout from "./AppLayout";
+import Login from "@/features/auth/pages/Login";
+import UsersPage from "@/features/user/pages/UsersPage";
+import UserProfile from "@/features/user/pages/UserProfile";
+import SessionManagement from "@/features/sessions/pages/SessionManagement";
+import Plans from "@/features/plans/pages/Plans";
+import Home from "@/features/home/pages/Home";
+import AppLayout from "@/AppLayout";
+import ProtectedRoute from "@/features/auth/components/ProtectedRoute";
 
 const router = createBrowserRouter([
   {
@@ -20,14 +21,6 @@ const router = createBrowserRouter([
         element: <Home />,
       },
       {
-        path: "/directory",
-        element: <DirectoryView />,
-      },
-      {
-        path: "/directory/:dirId",
-        element: <DirectoryView />,
-      },
-      {
         path: "/register",
         element: <Register />,
       },
@@ -35,21 +28,35 @@ const router = createBrowserRouter([
         path: "/login",
         element: <Login />,
       },
+      // Protected Routes
       {
-        path: "/users",
-        element: <UsersPage />,
-      },
-      {
-        path: "/plans",
-        element: <Plans />,
-      },
-      {
-        path: "/profile",
-        element: <UserProfile />,
-      },
-      {
-        path: "/sessions",
-        element: <SessionManagement />,
+        element: <ProtectedRoute />,
+        children: [
+          {
+            path: "/directory",
+            element: <DirectoryView />,
+          },
+          {
+            path: "/directory/:dirId",
+            element: <DirectoryView />,
+          },
+          {
+            path: "/users",
+            element: <UsersPage />,
+          },
+          {
+            path: "/plans",
+            element: <Plans />,
+          },
+          {
+            path: "/profile",
+            element: <UserProfile />,
+          },
+          {
+            path: "/sessions",
+            element: <SessionManagement />,
+          },
+        ],
       },
     ]
   }

@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider } from "@/features/auth/state/AuthContext";
 
 const AppLayout = () => {
   return (
